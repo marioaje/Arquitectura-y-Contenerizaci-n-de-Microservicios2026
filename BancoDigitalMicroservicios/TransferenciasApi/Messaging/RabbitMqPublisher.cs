@@ -77,6 +77,19 @@ public sealed class RabbitMqPublisher(
 
             // No se utilizan argumentos adicionales.
             arguments: null,
+            //
+            //// Argumentos parametrizables
+            //arguments: new Dictionary<string, object?>
+            //{
+            //    //Aca dehamos un tiempo de vida, recuerden es en segundos por ejemplo 5 minutos
+            //    { "x-message-ttl", 300000 },
+            //    //Numero maximo para al alcanzar limite
+            //    { "x-max-length", 100 },
+
+            //    //Rechazo de nuevas solicitudes o publicacines al alcanzar limite,
+            //    { "x-overflow", "rececjt-publish" }
+            //}, 
+
 
             // Permite cancelar la operación.
             cancellationToken: ct
