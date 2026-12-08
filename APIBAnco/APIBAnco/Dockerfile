@@ -10,10 +10,16 @@ RUN dotnet restore APIBAnco.csproj
 
 COPY . .
 
-RUN dotnet publish APIBAnco.csproj -c Release -o /app/publish --no-restore 
-#\ -p:UserAppHost=false
+RUN dotnet publish "APIBAnco.csproj" \
+		-c Release \
+		-o /app/publish \ 
+		--no-restore  \
+		-p:DebugType=None \
+		-p:DebugSymbols=false
 
-RUN rm -f /app/publish/appsettings.Development.json
+RUN rm -f /app/publish/appsettings.Development.json \ 
+	/app/publish/web.config
+
 
 # ETAPA 2: EJECUCION
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
