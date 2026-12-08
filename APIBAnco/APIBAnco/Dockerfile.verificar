@@ -1,0 +1,5 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0
+WORKDIR /src
+COPY APIBanco.csproj /src/
+RUN ls -la /src
+RUN dotnet restore /src/APIBanco.csproj
