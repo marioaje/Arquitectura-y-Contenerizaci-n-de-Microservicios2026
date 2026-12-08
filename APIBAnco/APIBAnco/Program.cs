@@ -6,7 +6,10 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
+#if DEBUG
 builder.Services.AddOpenApi();
+#endif
 builder.Services.AddCors(
     options =>
     {

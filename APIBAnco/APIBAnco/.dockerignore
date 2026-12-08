@@ -1,0 +1,14 @@
+#Archivs 
+**/bin/
+**/obj/
+
+#Visual Studio
+.vs/
+
+#Git
+.git/
+.gitignore
+
+
+*.user
+docker-build.log
