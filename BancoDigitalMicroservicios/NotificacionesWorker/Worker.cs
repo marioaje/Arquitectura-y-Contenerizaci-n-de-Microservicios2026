@@ -19,6 +19,8 @@ public sealed class Worker(IConfiguration config, ILogger<Worker> logger) : Back
                     UserName = config["RabbitMq:User"] ?? "guest",
                     Password = config["RabbitMq:Password"] ?? "guest"
                 };
+
+
                 await using var connection = await factory.CreateConnectionAsync(stoppingToken);
                 await using var channel = await connection.CreateChannelAsync(cancellationToken: stoppingToken);
                 await channel.QueueDeclareAsync("transferencias.realizadas", durable: true,
