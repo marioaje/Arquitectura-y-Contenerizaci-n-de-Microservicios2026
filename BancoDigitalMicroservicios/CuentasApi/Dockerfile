@@ -1,7 +1,6 @@
-
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
- 
+
 COPY ["CuentasApi/CuentasApi.csproj", "CuentasApi/"]
 COPY ["SharedContracts/SharedContracts.csproj", "SharedContracts/"]
 
@@ -11,8 +10,7 @@ COPY . .
 
 RUN dotnet publish "CuentasApi/CuentasApi.csproj" \
     -c Release \
-    -o /app/publish \
-    --no-restore \
+    -o /app/publish \   
     -p:DebugType=None \
     -p:UseAppHost=false
 
@@ -26,5 +24,3 @@ ENV ASPNETCORE_HTTP_PORTS=8080
 EXPOSE 8080
 
 ENTRYPOINT ["dotnet", "CuentasApi.dll"]
- 
-
